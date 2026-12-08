@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}",
+      "id": "coordinate",
+      "lean_fragment": "(∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : ℤ√(-3))).im",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each prime $p$ and nonzero integer $z$, let $v_p(z)=\\max\\{e\\in\\mathbb{Z}_{\\ge 0}:p^e\\mid z\\}$.",
+      "id": "valuation",
+      "lean_fragment": "padicValInt p (BalaA363412TypeTwo.coordinate (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left(\\exists c\\in\\mathbb{R},\\ c>0:\\ \\lim_{n\\to\\infty}\\frac{v_p(b(n))}{n}=c\\right)",
+      "id": "positive-slope",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equivalence hold for every prime $p$?",
+      "id": "classification",
+      "lean_fragment": "BalaA363412TypeTwo.hasPositiveSlope p ↔ p = 2 ∨ p % 6 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05b59c723e4d4694b73eae656b7586e5aee7a2f9",
+  "reading": {
+    "en": {
+      "contribution": "The target states the two-way classification for every prime using a finite positive ratio limit. The split-prime existence direction remains open in the reviewed evidence.",
+      "credit": "Peter Bala posed the classification in A363412 in 2023. Victor H. Moll supplied the analogous prime-type terminology for a Gaussian product. The pinned TrureTuring reflection congruences establish nonvanishing at positive indices.",
+      "motivation": "Bala’s classification asks which primes have valuations that grow linearly in the index of the imaginary coordinate.",
+      "statement": "For each $n\\ge 0$, define the integer coordinates $a(n)$ and $b(n)$ by\n\n$$\n\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}\n$$\n\nOEIS A363412 denotes $b(n)$ by $a(n)$. With $\\sqrt{-3}=i\\sqrt{3}$, $b(n)$ is the imaginary part divided by $\\sqrt{3}$.\n\nDoes the following equivalence hold for every prime $p$?\n\n$$\n\\left(\\exists c\\in\\mathbb{R},\\ c>0:\\ \\lim_{n\\to\\infty}\\frac{v_p(b(n))}{n}=c\\right)\\quad\\Longleftrightarrow\\quad p=2\\ \\text{or}\\ p\\equiv 1\\pmod{6}\n$$",
+      "title": "Peter Bala’s type 2 prime classification for OEIS A363412"
+    },
+    "zh": {
+      "contribution": "Lean 对每个素数以有限正极限表述双向分类。已核对的证据仍缺分裂素数处正极限的存在性。",
+      "credit": "Peter Bala 于 2023 年在 A363412 提出分类。Victor H. Moll 对高斯整数乘积提出了类似的素数分类术语。固定的 TrureTuring 反射同余可推出正下标处非零。",
+      "motivation": "Bala 的猜想询问虚坐标的赋值在哪些素数处随下标线性增长。",
+      "statement": "对每个 $n\\ge 0$，用以下乘积定义整数坐标 $a(n)$ 和 $b(n)$。\n\n$$\n\\prod_{k=0}^{n}(1+k\\sqrt{-3})=a(n)+b(n)\\sqrt{-3}\n$$\n\nOEIS A363412 将 $b(n)$ 记作 $a(n)$。取 $\\sqrt{-3}=i\\sqrt{3}$ 时，$b(n)$ 等于乘积的虚部除以 $\\sqrt{3}$。\n\n对每个素数 $p$，以下等价关系是否成立？\n\n$$\n\\left(\\exists c\\in\\mathbb{R},\\ c>0:\\ \\lim_{n\\to\\infty}\\frac{v_p(b(n))}{n}=c\\right)\\quad\\Longleftrightarrow\\quad p=2\\ \\text{或}\\ p\\equiv 1\\pmod{6}\n$$",
+      "title": "Peter Bala 关于 OEIS A363412 的第二类素数分类猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-093537-2466-BalaA363412TypeTwoPrimes",
+  "review_scope": {
+    "boundary_cases": "The sequence begins with 0,1,3,−12. All positive indices have nonzero coordinate. The p=5 example is labeled 0..100 and its 100 values correspond exactly to 1..100.",
+    "correspondence": {
+      "conclusion": "For every prime, a finite positive slope exists exactly when p=2 or p is congruent to 1 modulo 6.",
+      "correspondence": "The two publication languages agree on the normalized imaginary coordinate, valuation, all-prime domain, positive limiting slope, and both directions of the classification. The frozen manuscript and two repository Lean copies agree with the original publication. Lean checks the pinned upstream coordinate by definitional equality.",
+      "definitions": "The integer coefficient b(n) in the product from k=0 through n equals the imaginary part divided by sqrt(3). Bala writes this coefficient as a(n). For prime p, padicValInt agrees with the divisor exponent on every positive-index term. Type 2 is read as v_p(b(n)) ~ c n for some finite real c>0, following the form of Moll’s Note 5.4 and Conjecture 5.5 on pp. 15–16.",
+      "hypotheses": "Each fixed p ranges over all natural primes. The limiting ratio runs over all positive indices n, using n+1 for the start of the Lean sequence. The reflection congruences prove b(n) is nonzero there.",
+      "reviewer": "site-review-FBklwdPdmG3CLXQhtrOHqt1XfwO_htfLWHZN0o9RkT0",
+      "scope": "This is the separate Type 2 classification clause. The next two OEIS clauses specify 1/2 at 2 and 1/(p−1) at split primes. Those clauses and the Type 1, Type 3, and paired three-adic questions have their own scopes. The reviewed partial proof leaves positive-slope existence at each split prime open.",
+      "source_statement": "Peter Bala, OEIS A363412 revision 19, 27 March 2025, NAME, OFFSET 0,3, and the two COMMENT lines beginning “Type 2” and “We conjecture that the set of type 2 primes”. Bala introduced the same classified set on 1 June 2023 in revision 2. Revision 14 preserves the quoted revision 19 wording. https://oeis.org/history/view?seq=A363412&v=2"
+    },
+    "dependencies": "Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Natural indices, natural primes, integer coordinates and valuations, and real limiting slopes.",
+    "nonvacuity": "Any natural prime is admissible. The case p=2 has checked slope 1/2. The unbounded zero-valuation progression rules out positive slopes for the excluded primes.",
+    "preparer": "site-publication-05b59c723e4d4694b73eae656b7586e5aee7a2f9",
+    "reviewer": "site-review-FBklwdPdmG3CLXQhtrOHqt1XfwO_htfLWHZN0o9RkT0",
+    "source_sha256": "d1c4596c1ea6496adf41b6b856e1555b2c82ccedc3019ae7313f353d3d5d9aec",
+    "target_digest": "ad5735895c988bdceb886a7a4eabf0eb47cf6cbd59d408025612c747d3695270"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A363412 rev. 19 (2025-03-27), COMMENT (%C), Type 2 classification sentence immediately before the two analogues of Moll 5.5. NAME (%N) gives the product and OFFSET (%O 0,3) gives the initial index.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the classification for the normalized imaginary coordinate. Victor H. Moll introduced the analogous types for the signed real coordinate of a Gaussian integer product. The reflection congruences of TrureTuring imply that the A363412 coordinate is nonzero at every positive index.",
+    "revision": "05b59c723e4d4694b73eae656b7586e5aee7a2f9",
+    "sha256": "d1c4596c1ea6496adf41b6b856e1555b2c82ccedc3019ae7313f353d3d5d9aec"
+  },
+  "source_digest": "d1c4596c1ea6496adf41b6b856e1555b2c82ccedc3019ae7313f353d3d5d9aec",
+  "sources": {
+    "README.md": {
+      "sha256": "d1c4596c1ea6496adf41b6b856e1555b2c82ccedc3019ae7313f353d3d5d9aec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.NumberTheory.Padics.PadicVal.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\n\n/-- The integer coefficient of √(-3) in the product over 0 ≤ k ≤ n, OEIS A363412. -/\ndef BalaA363412TypeTwo.coordinate (n : ℕ) : ℤ :=\n  (∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : ℤ√(-3))).im\n\n/-- The valuation divided by the positive term index tends to a finite positive slope. -/\ndef BalaA363412TypeTwo.hasPositiveSlope (p : ℕ) : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    Filter.Tendsto\n      (fun n : ℕ => (padicValInt p (BalaA363412TypeTwo.coordinate (n + 1)) : ℝ) /\n        ((n : ℝ) + 1))\n      Filter.atTop (nhds c)\n\n/-- Bala's classification of the type 2 primes for A363412. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p →\n    (BalaA363412TypeTwo.hasPositiveSlope p ↔ p = 2 ∨ p % 6 = 1)\n",
+    "state": "preparing",
+    "target_digest": "ad5735895c988bdceb886a7a4eabf0eb47cf6cbd59d408025612c747d3695270"
+  },
+  "target_id": "proposition"
+}

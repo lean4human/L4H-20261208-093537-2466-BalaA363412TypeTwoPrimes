@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the single factor is 1, so b(0)=0.",
+      "clause": "coordinate",
+      "conclusion": "The projected coefficient is OEIS A363412, denoted b(n) in this manuscript.",
+      "definitions": "The im projection of ℤ√(-3) extracts the coefficient of sqrt(-3), equal to Im(P_n)/sqrt(3).",
+      "dependencies": "Mathlib.NumberTheory.Zsqrtd.Basic. Definitional equality with pinned BalaA363411.b was checked independently.",
+      "hypotheses": "The radicand is −3 and the kth factor has coordinates (1,k).",
+      "nonvacuity": "At n=1 the coefficient is 1. Integer recurrence computations match all 21 sequence terms printed in revision 19.",
+      "quantifiers": "Every n≥0 and each integer k from 0 through n.",
+      "scope_and_credit": "Peter Bala’s A363412 NAME, OFFSET 0,3, and initial data fix this coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate at index 0 vanishes. The limit skips that index, so the zero-valuation conventions are immaterial.",
+      "clause": "valuation",
+      "conclusion": "The natural-number valuation is cast to the reals in the ratio.",
+      "definitions": "padicValInt counts the maximum exponent of p dividing a nonzero integer, including negative integers.",
+      "dependencies": "Mathlib.NumberTheory.Padics.PadicVal.Basic and the separately checked nonzero lemma.",
+      "hypotheses": "Nat.Prime p entails p>1. Pinned reflection congruences imply the coordinate is nonzero for n+1.",
+      "nonvacuity": "The first positive term is 1 and has valuation 0. The 60 printed values at p=7 match indices 1 through 60.",
+      "quantifiers": "All natural primes p, with z given by the coordinate at every positive index.",
+      "scope_and_credit": "Bala’s Type 2 definition uses the p-adic valuation of A363412.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean input n=0 starts the ratio at term index 1 with denominator 1. A finite shift preserves the tail limit.",
+      "clause": "positive-slope",
+      "conclusion": "The valuation sequence has a finite strictly positive linear growth rate in the specified sense.",
+      "definitions": "Filter.Tendsto atTop (nhds c) expresses the real limit of v_p(b(n))/n. The natural index n+1 matches the real denominator (n : ℝ)+1.",
+      "dependencies": "Mathlib.Topology.Instances.Real.Lemmas and the ordered real field.",
+      "hypotheses": "The effective term index and denominator are positive at every input n.",
+      "nonvacuity": "The verified two-adic sibling yields an actual limit c=1/2, transferred to this frozen coordinate and shifted ratio.",
+      "quantifiers": "For each fixed p there is an individual real c>0, and convergence holds along the whole positive-index tail.",
+      "scope_and_credit": "Bala uses the phrase “asymptotically linear behavior”. The frozen manuscript expressly identifies its ratio-limit interpretation and credits Moll’s analogous use.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes 2 and 7, and excludes 3 and 5. The exclusions are also covered by the checked necessary direction.",
+      "clause": "classification",
+      "conclusion": "Type 2 membership and the stated prime classes imply one another.",
+      "definitions": "The right side describes the exceptional prime 2 together with primes of residue 1 modulo 6.",
+      "dependencies": "Mathlib natural primality and modular arithmetic, together with the coordinate and ratio definitions.",
+      "hypotheses": "Primality is the sole restriction on the outer quantifier.",
+      "nonvacuity": "Both directions have substantive content. The checked reduction leaves the positive limit at each prime congruent to 1 modulo 6.",
+      "quantifiers": "All p : ℕ satisfying Nat.Prime, with no finite bound on p.",
+      "scope_and_credit": "Peter Bala proposed this classification independently of the two slope formulas in the immediately following OEIS comments.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09851a22157653206fb8dca22e0894b4d5f96a6a8c21ffd76e084bd3ca7b02f4",
+  "repository": "lean4human/L4H-20261208-093537-2466-BalaA363412TypeTwoPrimes",
+  "reviewer_operation": "site-review-FBklwdPdmG3CLXQhtrOHqt1XfwO_htfLWHZN0o9RkT0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Bala’s A363412 classification from revision 2 is preserved in revisions 14 and 19 with the same prime classes. The frozen statement gives the source’s full product and both directions on all primes, with the ratio-limit reading explicitly attributed to the form of Moll’s asymptotic. It preserves the positive-index valuation domain, supported by the pinned reflection congruences. The 272 public records, 294 admin records and the subsequent numbering queue contain no other record for this source clause. A single admin read of 2448 confirms that it addresses the separately stated split-prime slope formula.",
+  "source_digest": "d1c4596c1ea6496adf41b6b856e1555b2c82ccedc3019ae7313f353d3d5d9aec",
+  "target_id": "proposition"
+}
